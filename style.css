@@ -97,3 +97,8 @@ button:disabled { cursor: default; opacity: .4; }
 #shareKakao {
   display: none !important;
 }
+#venueName {
+  font-size: clamp(12px, 3.8vw, 17px);
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+}
