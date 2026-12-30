@@ -25,10 +25,6 @@ const CONFIG = {
     {
       src: "./assets/images/gallery04.jpg",
       caption: "함께한 300일"
-    },
-    {
-      src: "./assets/images/gallery05.jpg",
-      caption: "우리 가족, 그리고 첫돌"
     }
   ],
 
