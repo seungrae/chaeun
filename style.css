@@ -94,3 +94,6 @@ button:disabled { cursor: default; opacity: .4; }
 .will-reveal.visible, .will-reveal:focus-within { opacity: 1; transform: none; }
 @media (max-width: 350px) { .section, .hero { padding-left: 19px; padding-right: 19px; } .countdown strong { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .will-reveal { opacity: 1; transform: none; transition: none; } }
+#shareKakao {
+  display: none !important;
+}
