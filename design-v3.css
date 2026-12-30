@@ -1,0 +1,513 @@
+/* Chaeun's first birthday — design V3 — V2 + 메인 화면 개선
+   기존 style.css 맨 아래에 추가 (기존 기능 및 DOM 그대로) */
+
+:root {
+  --paper: #fcf9f3;
+  --cream: #f1e9dd;
+  --ink: #3d332a;
+  --muted: #746555;
+  --accent: #947452;
+  --line: #dfd0bc;
+  --panel: #fffdf8;
+}
+
+body {
+  background: #eae4da;
+  color: var(--ink);
+}
+
+.invitation {
+  box-shadow: 0 12px 64px #58453416;
+  overflow: clip;
+}
+
+/* 공통: 조금 더 또렷한 제목, 균일한 여백 */
+.eyebrow {
+  color: #947452;
+  font-size: 11px;
+  letter-spacing: .23em;
+}
+
+.section {
+  padding: 40px 24px 44px;
+  border-top: 1px solid #e2d6c6;
+}
+
+.section h2 {
+  margin: 9px 0 10px;
+  font-size: clamp(23px, 6.3vw, 28px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.section-desc {
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 14px;
+}
+
+.schedule, .location {
+  background: linear-gradient(180deg, #f4eee4, #f0e7da);
+}
+
+/* 첫 화면 */
+.hero {
+  padding: 56px 28px 22px;
+  background: linear-gradient(180deg, #f8f0e4 0%, #fcf9f3 55%, #fcf9f3 100%);
+}
+
+.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero .eyebrow::before,
+.hero .eyebrow::after {
+  content: "";
+  width: 29px;
+  height: 1px;
+  background: #c6ad8c;
+}
+
+.hero h1 {
+  margin: 12px 0 25px;
+  font-size: clamp(29px, 7.5vw, 36px);
+  line-height: 1.34;
+  letter-spacing: -.055em;
+}
+
+#heroName {
+  display: inline-block;
+  font-size: .77em;
+  margin-bottom: 3px;
+}
+
+.hero-photo {
+  width: min(100%, 330px);
+  outline: 1px solid #bfa88c;
+  outline-offset: 5px;
+  box-shadow: 0 8px 22px #69523a13;
+}
+
+.hero-date {
+  margin-top: 25px;
+  font-size: 20px;
+  color: #62472f;
+  letter-spacing: .065em;
+}
+
+#heroTime {
+  margin-top: 1px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hero-message {
+  max-width: 340px;
+  margin: 19px auto 0;
+  padding: 15px 8px 3px;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  color: #675340;
+  font-size: 14px;
+  line-height: 1.95;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.scroll-cue {
+  font-size: 22px;
+  min-height: 40px;
+  padding: 2px 18px;
+  color: #967653;
+}
+
+.music-btn {
+  min-height: 38px;
+  border-color: #d9c9b4;
+  background: #fcf9f3f5;
+  color: #67513b;
+}
+.music-btn[aria-pressed="true"] {
+  color: white;
+  background: #8b6c4c;
+}
+
+/* 일정: 달력과 카운트다운을 한 묶음처럼 */
+.calendar {
+  max-width: 350px;
+  margin: 21px auto 20px;
+  padding: 17px 16px 15px;
+  border: 1px solid #ded0be;
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 4px 16px #765e4010;
+}
+
+.calendar h3 {
+  margin: 0 0 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e8ded0;
+  font-size: 18px;
+  color: #654b34;
+}
+
+.calendar-grid {
+  gap: 3px 2px;
+}
+
+.calendar-grid span {
+  min-height: 31px;
+  font-size: 13px;
+}
+
+.calendar-grid .weekday {
+  min-height: 25px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.calendar-grid .event-day {
+  color: #fff;
+  width: 31px;
+  background: #8a6948;
+  box-shadow: 0 0 0 3px #eee3d3;
+  font-weight: 600;
+}
+
+.dday-text {
+  margin: 0 0 10px;
+  color: #79583a;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.countdown {
+  max-width: 350px;
+  gap: 7px;
+}
+
+.countdown div,
+.countdown div + div {
+  background: #fffdf8;
+  border: 1px solid #e0d2bf;
+  border-radius: 8px;
+  padding: 9px 2px 8px;
+}
+.countdown strong {
+  font-size: clamp(21px, 6vw, 28px);
+  color: #60462f;
+}
+.countdown small {
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: #776452;
+}
+
+/* 사진: 사진에 집중할 수 있는 프레임 */
+.gallery-wrap {
+  margin: 20px auto 0;
+  max-width: 394px;
+}
+.gallery-track {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #dacbb8, 0 6px 18px #725c4316;
+  background: #f1e9dd;
+}
+.gallery-slide {
+  background: #f2ece2;
+}
+.gallery-arrow {
+  width: 38px;
+  height: 42px;
+  background: #fffdf3f2;
+  border: 1px solid #e4d6c4;
+  box-shadow: 0 2px 7px #47352720;
+  color: #654b34;
+}
+.gallery-arrow:disabled { opacity: .32; }
+.dots {
+  margin-top: 9px;
+}
+.dot {
+  width: 32px;
+  height: 30px;
+}
+.dot::after {
+  width: 7px;
+  height: 7px;
+  background: #d9cbb9;
+}
+.dot[aria-current="true"]::after {
+  width: 18px;
+  height: 7px;
+  border-radius: 8px;
+  background: #947452;
+}
+.gallery-caption {
+  min-height: 25px;
+  color: #58432e;
+  font-size: 16px;
+  font-weight: 500;
+}
+.small-note {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #7d6b59;
+}
+
+/* 오시는 길: 호텔 정보, 지도, 교통 정보를 그룹화 */
+.venue-card {
+  margin: 20px 0 9px;
+  padding: 20px 11px 17px;
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid #ded0be;
+  box-shadow: 0 4px 16px #765e400d;
+}
+.venue-card .pin {
+  display: none;
+}
+#venueName {
+  margin: 0 0 10px;
+  color: #4e3928;
+  font-size: clamp(12px, 3.8vw, 17px);
+  white-space: nowrap;
+  letter-spacing: -.035em;
+}
+#venueAddress {
+  font-size: 13px;
+  color: #746555;
+}
+#venueDetail {
+  display: inline-block;
+  margin: 9px 0 0;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: #ece1d0;
+  color: #674a30;
+  font-size: 13px;
+  font-weight: 600;
+}
+#copyAddress {
+  display: block;
+  min-height: 40px;
+  margin: 14px auto 0;
+  padding: 5px 19px;
+  background: #fffdf8;
+  color: #715338;
+  border-color: #d9c5ac;
+  border-radius: 7px;
+}
+.map-buttons {
+  gap: 7px;
+}
+.map-buttons a {
+  min-height: 48px;
+  border-color: #d8c8b4;
+  border-radius: 8px;
+  background: var(--panel);
+  color: #65513b;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px #725b4110;
+}
+#kakaoMap { background: #fbefd4; border-color: #e8d6ab; }
+#naverMap { background: #edf3e6; border-color: #d1dcc6; }
+#tmap { background: #eef0f5; border-color: #d5dbe5; }
+
+.travel-info {
+  background: var(--panel);
+  border: 1px solid #dfd0bc;
+  border-radius: 12px;
+  margin-top: 22px;
+  padding: 16px 17px;
+}
+.travel-info h3 {
+  margin: 0 0 5px;
+  color: #6d5036;
+  font-size: 14px;
+}
+.travel-info p {
+  margin: 0;
+  color: #655746;
+  font-size: 13px;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.travel-info h3:not(:first-child) {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid #e7dbcc;
+}
+
+/* 마지막 인사 */
+.closing {
+  padding: 37px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  background: #e9ddcb;
+}
+
+#shareKakao {
+  display: none !important;
+}
+
+#copyUrl {
+  max-width: 350px;
+  min-height: 49px;
+  margin: 20px auto 0;
+  background: #836345;
+  color: #fff;
+  border-color: #836345;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 3px 9px #6e4f3320;
+}
+#copyUrl:active { background: #6a4e34; }
+
+.footer-mark {
+  margin-top: 24px;
+  color: #8b755c;
+}
+
+.will-reveal {
+  transform: translateY(12px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.will-reveal.visible, .will-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 350px) {
+  .hero { padding-left: 21px; padding-right: 21px; }
+  .section, .closing { padding-left: 17px; padding-right: 17px; }
+  .calendar { padding-left: 11px; padding-right: 11px; }
+  .venue-card { padding-left: 7px; padding-right: 7px; }
+  .countdown { gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .will-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Chaeun's first birthday — V3 hero refinement
+   V2를 적용한 기존 style.css의 가장 아래에 추가할 수 있습니다.
+   기존 HTML, ID, JavaScript, 이미지 경로는 변경하지 않습니다. */
+
+.hero {
+  --cover-serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo",
+    "AppleMyungjo", "Batang", Georgia, serif;
+  position: relative;
+  padding: 62px 27px 21px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #e9d9c440, transparent 48%),
+    linear-gradient(180deg, #f8f3ea 0%, #fcf9f3 72%);
+  color: #40352c;
+}
+
+.hero .eyebrow {
+  gap: 11px;
+  color: #927352;
+  font: 11px/1.5 Georgia, serif;
+  letter-spacing: .25em;
+}
+.hero .eyebrow::before, .hero .eyebrow::after {
+  width: 24px;
+  background: #c0a789;
+}
+
+.hero h1 {
+  margin: 12px 0 21px;
+  font: 500 clamp(28px, 8.2vw, 37px)/1.27 var(--cover-serif);
+  letter-spacing: -.065em;
+  color: #40352c;
+}
+#heroName {
+  font-size: .66em;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  color: #655342;
+  margin: 0 0 4px;
+}
+
+.hero .hero-photo {
+  width: 100%;
+  max-width: 326px;
+  aspect-ratio: 4 / 5;
+  border: 6px solid #fffdf9;
+  border-radius: 3px;
+  outline: 1px solid #cbb69a;
+  outline-offset: 0;
+  box-shadow: 0 7px 21px #54432d18;
+  background: #ede2d1;
+}
+.hero .hero-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-date {
+  margin: 24px 0 0;
+  color: #6b513a;
+  font: 400 20px/1.45 Georgia, serif;
+  letter-spacing: .08em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#heroTime {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #6c5d4d;
+  font-weight: 400;
+  letter-spacing: .035em;
+}
+
+.hero-message {
+  position: relative;
+  max-width: 300px;
+  margin: 19px auto 0;
+  padding: 17px 0 0;
+  border: 0;
+  font: 400 14px/1.85 var(--cover-serif);
+  letter-spacing: -.025em;
+  color: #655342;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+.hero-message::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 37px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: #b99f7e;
+}
+
+.hero .scroll-cue {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 4px auto 0;
+  padding: 0;
+  font-size: 0;
+}
+.hero .scroll-cue::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid #917252;
+  border-bottom: 1px solid #917252;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+@media (max-width: 350px) {
+  .hero { padding: 65px 20px 20px; }
+  .hero h1 { margin-bottom: 20px; }
+  .hero .hero-photo { border-width: 5px; }
+  .hero-date { font-size: 18px; margin-top: 21px; }
+  .hero-message { font-size: 13px; }
+}
