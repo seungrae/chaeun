@@ -1,39 +1,120 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>첫돌에 초대합니다</title>
-    <style>
-        body {
-            margin: 0;
-            background: #faf5ed;
-            color: #705b48;
-            font-family: sans-serif;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-        }
-        h1 {
-            font-size: 28px;
-        }
-        p {
-            line-height: 1.8;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf8f2">
+  <title>하준이의 첫돌에 초대합니다</title>
+
+  <!-- 실제 GitHub Pages 주소로 아래 두 URL을 변경하세요. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="하준이의 첫돌에 초대합니다">
+  <meta property="og:description" content="소중한 첫 번째 생일에 함께해 주세요.">
+  <meta property="og:url" content="https://YOUR-ID.github.io/first-birthday/">
+  <meta property="og:image" content="https://YOUR-ID.github.io/first-birthday/assets/images/thumbnail.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./main.js"></script>
 </head>
 <body>
-    <div>
-        <p>🎂</p>
-        <p>FIRST BIRTHDAY</p>
-        <h1>우리 아기의 첫 번째 생일</h1>
-        <p>소중한 분들을 초대합니다.</p>
-        <p>초대장 준비 중입니다.</p>
+  <main class="invitation">
+    <button id="musicBtn" class="music-btn" type="button" aria-pressed="false">
+      <span aria-hidden="true">&#9835;</span> <span id="musicLabel">음악 켜기</span>
+    </button>
+    <audio id="bgm" loop preload="none"></audio>
+
+    <header class="hero">
+      <p class="eyebrow">FIRST BIRTHDAY</p>
+      <h1><span id="heroName">우리 하준이의</span><br>첫 번째 생일</h1>
+      <div class="hero-photo photo-frame">
+        <span class="placeholder" aria-hidden="true">MY LITTLE ONE<br><small>PHOTO</small></span>
+        <img id="mainPhoto" alt="아기 메인 사진" fetchpriority="high">
+      </div>
+      <p id="heroDate" class="hero-date"></p>
+      <p id="heroTime" class="muted"></p>
+      <p class="hero-message">소중한 첫 번째 생일에 함께해 주세요.</p>
+      <a class="scroll-cue" href="#schedule" aria-label="돌잔치 일정 보기">&#8964;</a>
+    </header>
+
+    <section id="schedule" class="section schedule reveal">
+      <p class="eyebrow">SAVE THE DATE</p>
+      <h2>첫돌을 기다리며</h2>
+      <p id="eventDateText" class="section-desc"></p>
+      <div class="calendar">
+        <h3 id="calendarTitle"></h3>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </div>
+      <p id="ddayText" class="dday-text"></p>
+      <div class="countdown" aria-label="행사까지 남은 시간">
+        <div><strong id="days">00</strong><small>DAYS</small></div>
+        <div><strong id="hours">00</strong><small>HOURS</small></div>
+        <div><strong id="minutes">00</strong><small>MIN</small></div>
+        <div><strong id="seconds">00</strong><small>SEC</small></div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <p class="eyebrow">OUR MEMORIES</p>
+      <h2>너와 함께한 모든 순간</h2>
+      <p class="section-desc">작고 소중했던 우리의 첫 1년</p>
+      <div class="gallery-wrap">
+        <div id="galleryTrack" class="gallery-track" aria-label="성장 사진 슬라이드"></div>
+        <button id="prevPhoto" class="gallery-arrow prev" type="button" aria-label="이전 사진">&#8249;</button>
+        <button id="nextPhoto" class="gallery-arrow next" type="button" aria-label="다음 사진">&#8250;</button>
+      </div>
+      <div id="galleryDots" class="dots" aria-label="사진 선택"></div>
+      <p id="galleryCaption" class="gallery-caption" aria-live="polite"></p>
+      <p class="small-note">사진을 누르면 크게 볼 수 있어요.</p>
+    </section>
+
+    <section class="section location reveal">
+      <p class="eyebrow">LOCATION</p>
+      <h2>오시는 길</h2>
+      <div class="venue-card">
+        <span class="pin" aria-hidden="true">&#9671;</span>
+        <h3 id="venueName"></h3>
+        <p id="venueAddress" class="muted"></p>
+        <p id="venueDetail"></p>
+        <button id="copyAddress" class="outline-btn" type="button">주소 복사</button>
+      </div>
+      <div class="map-buttons">
+        <a id="kakaoMap" target="_blank" rel="noopener noreferrer">카카오맵</a>
+        <a id="naverMap" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+        <a id="tmap">티맵</a>
+      </div>
+      <p class="small-note">티맵 앱이 열리지 않으면 주소를 복사해 검색해 주세요.</p>
+      <div class="travel-info">
+        <h3>대중교통 안내</h3>
+        <p id="transitInfo"></p>
+        <h3>주차 안내</h3>
+        <p id="parkingInfo"></p>
+      </div>
+    </section>
+
+    <footer class="section closing reveal">
+      <p class="eyebrow">WITH LOVE</p>
+      <h2>우리의 소중한 첫돌</h2>
+      <p class="section-desc">함께해 주시는 모든 분께 감사드립니다.</p>
+      <button id="shareKakao" class="share-btn" type="button">카카오톡으로 공유하기</button>
+      <button id="copyUrl" class="outline-btn full-width" type="button">초대장 링크 복사</button>
+      <p class="footer-mark">MY LITTLE ONE &middot; FIRST BIRTHDAY</p>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="전체 화면 사진">
+    <button id="closeLightbox" class="lightbox-close" type="button" aria-label="닫기">&times;</button>
+    <button id="lightPrev" class="lightbox-arrow prev" type="button" aria-label="이전 사진">&#8249;</button>
+    <div id="lightStage" class="lightbox-stage">
+      <img id="lightPhoto" alt="">
     </div>
+    <button id="lightNext" class="lightbox-arrow next" type="button" aria-label="다음 사진">&#8250;</button>
+    <p id="lightCaption" class="lightbox-caption" aria-live="polite"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>초대장을 보려면 JavaScript를 활성화해 주세요.</noscript>
 </body>
 </html>
