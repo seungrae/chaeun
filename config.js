@@ -1,7 +1,7 @@
 const CONFIG = {
-  babyName: "하준이",
-  heroName: "우리 하준이의",
-  eventDate: "2027-01-23T12:00:00+09:00", // KST
+  babyName: "채운이",
+  heroName: "우리 채운이의",
+  eventDate: "2027-01-31T12:00:00+09:00", // KST
 
   mainPhoto: "./assets/images/main.jpg",
   gallery: [
